@@ -70,4 +70,3 @@ def test_end_to_end_train_and_eval(feature_target_sample):
 
     assert isinstance(score, float)
     assert np.isfinite(score)
-    
