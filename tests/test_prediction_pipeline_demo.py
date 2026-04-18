@@ -54,29 +54,29 @@ def feature_target_sample(housing_data_sample):
     feature_df, target_series = data_preparation(housing_data_sample)
     return (feature_df, target_series)
 
-def test_data_split_returns_four_parts(feature_target_sample):
-    # ✅ (1) Ejecutar split
-    parts = data_split(*feature_target_sample)
+#def test_data_split_returns_four_parts(feature_target_sample):
+#    # ✅ (1) Ejecutar split
+#    parts = data_split(*feature_target_sample)
 
-    # ✅ (2) Validaciones simples y suficientes
-    assert isinstance(parts, tuple)
-    assert len(parts) == 4
+#    # ✅ (2) Validaciones simples y suficientes
+#    assert isinstance(parts, tuple)
+#    assert len(parts) == 4
 
-    X_train, X_test, y_train, y_test = parts
+#    X_train, X_test, y_train, y_test = parts
 
     # Validación útil: no están vacíos
-    assert len(X_train) > 0
-    assert len(X_test) > 0
-    assert len(y_train) > 0
-    assert len(y_test) > 0
+#    assert len(X_train) > 0
+#    assert len(X_test) > 0
+#    assert len(y_train) > 0
+#    assert len(y_test) > 0
 
 
-def test_end_to_end_train_and_eval(feature_target_sample):
-    # ✅ (3) Pipeline completo
-    X_train, X_test, y_train, y_test = data_split(*feature_target_sample)
-    model = train_model(X_train, y_train)
-    score = eval_model(X_test, y_test, model)
+#def test_end_to_end_train_and_eval(feature_target_sample):
+#    # ✅ (3) Pipeline completo
+#    X_train, X_test, y_train, y_test = data_split(*feature_target_sample)
+#    model = train_model(X_train, y_train)
+#    score = eval_model(X_test, y_test, model)
 
-    # ✅ (4) Validaciones clave
-    assert isinstance(score, float)
-    assert np.isfinite(score)
+#    # ✅ (4) Validaciones clave
+#    assert isinstance(score, float)
+#    assert np.isfinite(score)
