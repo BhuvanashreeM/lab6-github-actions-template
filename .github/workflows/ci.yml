@@ -2,33 +2,39 @@ name: CI
 
 on:
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: self-hosted
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Show Python version
+        run: python --version
+
+      - name: Create virtual environment
+        run: python -m venv .venv
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          .venv\Scripts\python -m pip install --upgrade pip
+          .venv\Scripts\python -m pip install -r requirements.txt
 
       - name: Run tests with coverage
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest -q --cov=prediction_pipeline_demo --cov-report=term-missing --cov-fail-under=50
-      
+          .venv\Scripts\python -m pytest -q --cov=prediction_pipeline_demo --cov-report=term-missing --cov-fail-under=70
+
+      - name: Run ML demo pipeline
+        run: |
+          echo Running prediction pipeline...
+          .venv\Scripts\python prediction_pipeline_demo.py
       # TODO: Add a step here to run the demo pipeline end-to-end
+
       # The goal is to execute prediction_pipeline_demo.py so CI logs show the model’s R^2 score.
